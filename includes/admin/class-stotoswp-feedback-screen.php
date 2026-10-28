@@ -124,6 +124,7 @@ class Stotoswp_Feedback_Screen {
 					<p class="stwp-subtitle"><?php esc_html_e( 'A friendly email after a completed order, asking for a product review.', 'stotos' ); ?></p>
 				</div>
 				<div class="stwp-header-actions">
+					<?php do_action( 'stotoswp_header_actions' ); // Stotos Pro: token pill ?>
 					<a class="stwp-btn stwp-btn-secondary" href="<?php echo esc_url( Stotoswp_Docs_Screen::url( 'stwp-doc-reviews' ) ); ?>">
 						<span class="dashicons dashicons-book"></span>
 						<?php esc_html_e( 'Documentation', 'stotos' ); ?>
@@ -192,6 +193,8 @@ class Stotoswp_Feedback_Screen {
 				<?php endif; ?>
 			</div>
 
+			<?php Stotoswp_Winback_Screen::automation_slot( 'feedback' ); ?>
+
 			<div class="stwp-wb-columns">
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'stotoswp_save_feedback' ); ?>
@@ -199,7 +202,7 @@ class Stotoswp_Feedback_Screen {
 				<input type="hidden" name="stotoswp_rr_part" value="settings" />
 				<div class="stwp-card stwp-settings-card">
 					<h2 class="stwp-card-title"><?php esc_html_e( 'Settings', 'stotos' ); ?></h2>
-					<p class="stwp-muted"><?php esc_html_e( 'Each customer gets at most one review request in this period, and never two for the same order.', 'stotos' ); ?></p>
+					<p class="stwp-muted"><?php esc_html_e( 'So customers are not asked too often: after a review request, the “Ask for a review” button on that customer’s card stays off for this many days. A customer is never asked twice about the same order.', 'stotos' ); ?></p>
 
 					<div class="stwp-wb-numbers">
 						<div class="stwp-field">

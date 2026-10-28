@@ -54,7 +54,7 @@ delete_post_meta_by_key( '_stotoswp_row_id' );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}stotoswp_feedback_requests" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
 foreach ( array( 'stotoswp_winback_run', 'stotoswp_feedback_run' ) as $stotoswp_hook ) {
 	if ( function_exists( 'as_unschedule_all_actions' ) ) {
-		as_unschedule_all_actions( $stotoswp_hook, array(), 'stotos' );
+		as_unschedule_all_actions( $stotoswp_hook, array(), 'stotos-wp' ); // Stotoswp_Mail::GROUP
 	} else {
 		$stotoswp_as_table = $wpdb->prefix . 'actionscheduler_actions';
 		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $stotoswp_as_table ) ) === $stotoswp_as_table ) {

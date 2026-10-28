@@ -18,7 +18,7 @@ class Stotoswp_Feedback {
 	const OPTION         = 'stotoswp_feedback';
 	const LAST_RUN       = 'stotoswp_feedback_last_run';
 	const DB_VERSION_OPT = 'stotoswp_feedback_db_version';
-	const DB_VERSION     = '2';
+	const DB_VERSION     = '3'; // 3: drop the nightly action of 1.1.x (automation moved to Stotos Pro)
 	const HOOK           = 'stotoswp_feedback_run';
 	const LOCK           = 'stotoswp_feedback_lock';
 	const BACKFILL_LOCK  = 'stotoswp_feedback_backfill';

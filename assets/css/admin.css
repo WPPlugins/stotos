@@ -2715,3 +2715,69 @@ body.stwp-modal-open {
 .stwp-free-line {
 	color: #3f9714;
 }
+
+/* The card that points to Stotos Pro: the banner's dark purple with the glow */
+.stwp-card.stwp-pro-teaser {
+	background: radial-gradient(520px 260px at 85% 0%, rgba(195, 145, 255, 0.55) 0%, rgba(195, 145, 255, 0) 70%),
+		linear-gradient(135deg, var(--stwp-primary-darkest, #1f1528) 0%, #38224f 55%, #5a35a0 100%);
+	border: 0;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.stwp-pro-teaser-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.stwp-pro-teaser-body .stwp-muted {
+	margin: 10px 0 0;
+}
+
+.stwp-pro-teaser .stwp-pro-teaser-btn {
+	flex-shrink: 0;
+}
+
+@media (max-width: 782px) {
+	.stwp-card.stwp-pro-teaser {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+.stwp-pro-teaser .stwp-card-title {
+	color: #fff;
+}
+
+.stwp-pro-teaser .stwp-muted {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.stwp-pro-teaser .stwp-ai-badge {
+	background: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	color: #fff;
+}
+
+.stwp-wrap .stwp-pro-teaser-btn {
+	background: #fff;
+	color: var(--stwp-primary-darkest);
+	border: 0;
+	box-shadow: 0 6px 20px rgba(195, 145, 255, 0.45);
+	font-weight: 700;
+	font-size: 14px;
+	padding: 11px 20px;
+	gap: 6px;
+}
+
+.stwp-wrap .stwp-pro-teaser-btn:hover,
+.stwp-wrap .stwp-pro-teaser-btn:focus {
+	background: #f3e9ff;
+	color: var(--stwp-primary-darkest);
+}
+
+.stwp-pro-teaser-btn .dashicons {
+	color: var(--stwp-primary);
+}

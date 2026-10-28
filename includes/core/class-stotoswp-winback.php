@@ -18,7 +18,7 @@ class Stotoswp_Winback {
 	const LAST_RUN       = 'stotoswp_winback_last_run';
 	const SECRET_OPTION  = Stotoswp_Mail::SECRET_OPTION;
 	const DB_VERSION_OPT = 'stotoswp_winback_db_version';
-	const DB_VERSION     = '4';
+	const DB_VERSION     = '5'; // 5: drop the nightly action of 1.1.x (automation moved to Stotos Pro)
 	const HOOK           = 'stotoswp_winback_run';
 	const GROUP          = Stotoswp_Mail::GROUP;
 	const LOCK           = 'stotoswp_winback_lock';

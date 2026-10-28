@@ -113,6 +113,44 @@ class Stotoswp_Winback_Screen {
 
 	/* ---------- screen ---------- */
 
+	/**
+	 * Place for the nightly automation under a feature's main card. Stotos Pro
+	 * (a separate plugin) renders its controls through the action; without it
+	 * one card says where the automation lives. No automation code is here.
+	 *
+	 * @param string $feature 'winback' | 'feedback'.
+	 */
+	public static function automation_slot( $feature ) {
+		$hook = 'stotoswp_' . $feature . '_automation';
+		if ( has_action( $hook ) ) {
+			do_action( $hook );
+			return;
+		}
+		?>
+		<div class="stwp-card stwp-settings-card stwp-pro-card stwp-pro-teaser">
+			<div class="stwp-pro-teaser-body">
+				<div class="stwp-card-head-left">
+					<h2 class="stwp-card-title"><?php esc_html_e( 'Send automatically every day', 'stotos' ); ?></h2>
+					<span class="stwp-ai-badge"><?php esc_html_e( 'Stotos Pro', 'stotos' ); ?></span>
+				</div>
+				<p class="stwp-muted">
+					<?php
+					if ( 'feedback' === $feature ) {
+						esc_html_e( 'Stotos Pro, a separate add-on, asks every customer for a review a set number of days after their order is completed, with a daily limit, through your site’s own email.', 'stotos' );
+					} else {
+						esc_html_e( 'Stotos Pro, a separate add-on, sends winback coupons every day to the segments you choose, with a daily limit, through your site’s own email.', 'stotos' );
+					}
+					?>
+				</p>
+			</div>
+			<a class="stwp-btn stwp-pro-teaser-btn" href="<?php echo esc_url( STOTOSWP_PRO_URL ); ?>" target="_blank" rel="noopener">
+				<span class="dashicons dashicons-download"></span>
+				<?php esc_html_e( 'Get Stotos Pro', 'stotos' ); ?>
+			</a>
+		</div>
+		<?php
+	}
+
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -139,6 +177,7 @@ class Stotoswp_Winback_Screen {
 					<p class="stwp-subtitle"><?php esc_html_e( 'Single-use coupons that bring lapsed customers back, sent from your store.', 'stotos' ); ?></p>
 				</div>
 				<div class="stwp-header-actions">
+					<?php do_action( 'stotoswp_header_actions' ); // Stotos Pro: token pill ?>
 					<a class="stwp-btn stwp-btn-secondary" href="<?php echo esc_url( Stotoswp_Docs_Screen::url( 'stwp-doc-winback' ) ); ?>">
 						<span class="dashicons dashicons-book"></span>
 						<?php esc_html_e( 'Documentation', 'stotos' ); ?>
@@ -199,14 +238,16 @@ class Stotoswp_Winback_Screen {
 				</p>
 			</div>
 
-						<div class="stwp-wb-columns">
+			<?php self::automation_slot( 'winback' ); ?>
+
+			<div class="stwp-wb-columns">
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'stotoswp_save_winback' ); ?>
 				<input type="hidden" name="action" value="stotoswp_save_winback" />
 				<input type="hidden" name="stotoswp_wb_part" value="settings" />
 				<div class="stwp-card stwp-settings-card">
 					<h2 class="stwp-card-title"><?php esc_html_e( 'Settings', 'stotos' ); ?></h2>
-					<p class="stwp-muted"><?php esc_html_e( 'Defaults for the coupons you send. You can change them for each coupon before sending. Coupons appear under Marketing → Coupons.', 'stotos' ); ?></p>
+					<p class="stwp-muted"><?php esc_html_e( 'Defaults for the coupons you send. You can change them for each coupon before sending. After a coupon, the “Send coupon” button on that customer’s card stays off for the cooldown. Coupons appear under Marketing → Coupons.', 'stotos' ); ?></p>
 
 					<div class="stwp-wb-numbers">
 						<div class="stwp-field">

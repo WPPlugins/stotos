@@ -163,6 +163,18 @@ class Stotoswp_Docs_Screen {
 					__( 'The plugin reads customers and orders from WooCommerce and stores its own history (coupons sent, review requests sent) in two tables on your site. It does not send any data to Stotos or any other service.', 'stotos' ),
 				),
 			),
+			'pro'      => array(
+				'title'  => __( 'Stotos Pro', 'stotos' ),
+				'blocks' => array(
+					__( 'Everything described above works in this plugin, free and without an account. Stotos Pro is a separate add-on from stotos.com for stores that want the emails to go out on their own.', 'stotos' ),
+					array(
+						__( 'Daily winback coupons for the segments you choose, with a daily limit.', 'stotos' ),
+						__( 'Daily review requests a set number of days after an order is completed.', 'stotos' ),
+						__( 'All emails still go out through your site’s own email, with the same templates, cooldowns and opt-outs.', 'stotos' ),
+					),
+					__( 'Stotos Pro needs this plugin installed and active. Its controls appear on the Winback and Review Requests screens.', 'stotos' ),
+				),
+			),
 			'faq'      => array(
 				'title'  => __( 'Common questions', 'stotos' ),
 				'blocks' => array(

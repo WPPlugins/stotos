@@ -4,7 +4,7 @@ Tags: woocommerce, customers, retention, churn, analytics
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,8 @@ Stotos gives you a clear picture of your customer base, right inside wp-admin:
 * **Respectful emails**: a cooldown per customer, one opt-out list for both kinds of email, a signed unsubscribe link in every email, and an optional "Sent via Stotos" footer, off by default.
 
 Everything runs on your own site from your WooCommerce data. Emails go out through your site's own WordPress mail. No account is needed and nothing is sent to any outside service.
+
+**Stotos Pro (optional add-on).** If you want winback coupons and review requests to go out on their own every day, Stotos Pro is a separate plugin from stotos.com that adds the daily automation on top of this one. This plugin works fully without it.
 
 == Credits ==
 
@@ -53,7 +55,7 @@ No. Loyalty scores, segments and KPIs are built on your own server from your Woo
 
 = Do I need to pay? =
 
-No. Everything in the plugin is free and unlimited.
+No. Everything in this plugin is free and unlimited, including sending coupons and review requests by hand. The daily automation is in the separate Stotos Pro add-on.
 
 = How are "At Risk" and "Churned" defined? =
 
@@ -73,16 +75,11 @@ The plugin's own tables and settings are removed. The coupons stay in WooCommerc
 
 == Changelog ==
 
-= 1.0.2 =
-* Settings: the stored churn thresholds always stay within 7 to 730 days, also in automatic mode.
-* Winback: the minimum order is checked to be between 0 and 100,000.
-
-= 1.0.1 =
-* Winback coupons and review requests are sent by hand from the customer card, free and without a key, through your site's own email.
-* Removed the optional Stotos key, tokens and the nightly runs: the plugin no longer connects to any outside service.
-* The "Sent via Stotos" line in emails is now off by default and can be switched on under Settings.
-* Bundled the Alexandria font license (SIL Open Font License 1.1).
+= 1.2.0 =
+* Winback coupons and review requests from the customer card, sent through your site's own email, with cooldowns and one opt-out list.
+* Churn thresholds you set or let the plugin adapt, always kept between 7 and 730 days.
+* Works with the optional Stotos Pro add-on for daily sending.
+* The "Sent via Stotos" line in emails is off by default and can be switched on under Settings.
 
 = 1.0.0 =
-* First public release: customer loyalty dashboard, winback coupons and review requests.
-* The "Sent via Stotos" line in emails can be switched off under Settings.
+* First public release: customer loyalty dashboard, segments, retention KPIs, winback coupons and review requests.

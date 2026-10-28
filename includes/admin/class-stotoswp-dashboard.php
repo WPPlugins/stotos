@@ -451,6 +451,10 @@ class Stotoswp_Dashboard {
 				<p class="stwp-subtitle"><?php echo esc_html( $subtitle ); ?></p>
 			</div>
 			<div class="stwp-header-actions">
+				<?php
+				/** Fires at the start of the screen header's action area (Stotos Pro shows its token pill here). */
+				do_action( 'stotoswp_header_actions' );
+				?>
 				<?php if ( $period ) : ?>
 					<div class="stwp-range" role="group" aria-label="<?php esc_attr_e( 'Period', 'stotos' ); ?>">
 						<button type="button" class="stwp-range-btn" data-period="1d">1D</button>
