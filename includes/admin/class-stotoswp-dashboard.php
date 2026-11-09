@@ -253,6 +253,8 @@ class Stotoswp_Dashboard {
 						'mailFreeManual' => __( 'Sent from your store’s own email.', 'stotos' ),
 						'wbSendBtn'      => __( 'Send coupon', 'stotos' ),
 						'wbNoExpiry'     => __( 'No expiry', 'stotos' ),
+						/* translators: %s: coupon expiry date */
+						'wbExpiresOn'    => __( 'Expires %s', 'stotos' ),
 						'wbErrCode'      => __( 'Enter a coupon code: letters, digits, dashes or underscores.', 'stotos' ),
 						'wbErrPercent'   => __( 'Enter a discount between 1 and 100 percent.', 'stotos' ),
 						'wbErrFixed'     => __( 'Enter a discount amount above zero.', 'stotos' ),

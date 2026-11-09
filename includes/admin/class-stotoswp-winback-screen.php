@@ -419,8 +419,8 @@ class Stotoswp_Winback_Screen {
 							<tr>
 								<th><?php esc_html_e( 'Customer', 'stotos' ); ?></th>
 								<th><?php esc_html_e( 'Code', 'stotos' ); ?></th>
-								<th><?php esc_html_e( 'Issued', 'stotos' ); ?></th>
-								<th><?php esc_html_e( 'Expires', 'stotos' ); ?></th>
+								<th><?php esc_html_e( 'Sent', 'stotos' ); ?></th>
+								<th><?php esc_html_e( 'Redeemed', 'stotos' ); ?></th>
 								<th><?php esc_html_e( 'Status', 'stotos' ); ?></th>
 								<th><?php esc_html_e( 'Source', 'stotos' ); ?></th>
 								<th><?php esc_html_e( 'Winback emails', 'stotos' ); ?></th>

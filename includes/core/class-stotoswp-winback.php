@@ -747,8 +747,9 @@ class Stotoswp_Winback {
 			return;
 		}
 		$paid    = in_array( $status, wc_get_is_paid_statuses(), true );
-		$created = $order->get_date_created();
-		$when    = $created ? gmdate( 'Y-m-d H:i:s', $created->getTimestamp() ) : gmdate( 'Y-m-d H:i:s' );
+		// Redeemed = the order was paid; orders paid later (bank transfer) count from the payment.
+		$paid_on = $order->get_date_paid() ? $order->get_date_paid() : $order->get_date_created();
+		$when    = $paid_on ? gmdate( 'Y-m-d H:i:s', $paid_on->getTimestamp() ) : gmdate( 'Y-m-d H:i:s' );
 		foreach ( $ids as $id ) {
 			$data = array(
 				'order_id'     => $order_id,

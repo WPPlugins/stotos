@@ -1391,8 +1391,11 @@
 			var discountText = 'fixed_cart' === row.discount_type ? fmtMoney( row.discount_amount ) : row.discount_percent + '%';
 			tdCode.appendChild( el( 'div', 'stwp-muted stwp-small', discountText + ( row.min_amount > 0 ? ' · ' + fmtMoney( row.min_amount ) : '' ) ) );
 			tr.appendChild( tdCode );
-			tr.appendChild( el( 'td', 'stwp-tnum', fmtDate( row.issued_at ) ) );
-			tr.appendChild( el( 'td', 'stwp-tnum', row.expires_at ? fmtDate( row.expires_at ) : ( i18n.wbNoExpiry || '' ) ) );
+			var tdSent = el( 'td', 'stwp-tnum' );
+			tdSent.appendChild( el( 'div', '', fmtDate( row.issued_at ) ) );
+			tdSent.appendChild( el( 'div', 'stwp-muted stwp-small', row.expires_at ? ( i18n.wbExpiresOn || '%s' ).replace( '%s', fmtDate( row.expires_at ) ) : ( i18n.wbNoExpiry || '' ) ) );
+			tr.appendChild( tdSent );
+			tr.appendChild( el( 'td', 'stwp-tnum' + ( row.redeemed_at ? '' : ' stwp-muted' ), row.redeemed_at ? fmtDate( row.redeemed_at ) : '–' ) );
 			var tdState = el( 'td' );
 			tdState.appendChild( wbStatePill( row.state ) );
 			if ( 'redeemed' === row.state && row.order_id ) {
