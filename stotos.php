@@ -3,7 +3,7 @@
  * Plugin Name: Stotos - Customer Loyalty Hub for WooCommerce
  * Plugin URI: https://stotos.com
  * Description: See who keeps buying, who is slipping away, and bring them back. Customer loyalty for WooCommerce, right in wp-admin.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STOTOSWP_VERSION', '1.2.1' );
+define( 'STOTOSWP_VERSION', '1.2.2' );
 define( 'STOTOSWP_PRO_URL', 'https://stotos.com/pro/' );
 define( 'STOTOSWP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STOTOSWP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

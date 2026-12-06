@@ -2112,6 +2112,9 @@
 				}
 				line.appendChild( rlink );
 				tdState.appendChild( line );
+				if ( row.reward && row.reward.code ) {
+					tdState.appendChild( el( 'div', 'stwp-muted stwp-small', ( i18n.rrReward || 'Coupon sent: %s' ).replace( '%s', row.reward.code ) ) );
+				}
 			} else if ( 'failed' === row.state && row.error_message ) {
 				tdState.appendChild( el( 'div', 'stwp-muted stwp-small', row.error_message ) );
 			}

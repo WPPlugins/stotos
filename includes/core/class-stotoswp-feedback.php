@@ -564,6 +564,18 @@ class Stotoswp_Feedback {
 				$body .= '</table>' . "\n";
 			}
 
+			/**
+			 * One short plain-text line under the products, for add-ons.
+			 *
+			 * @param string  $note     Text, empty for none.
+			 * @param array   $row      name, email (and the stored row when sending).
+			 * @param array[] $products Products listed in the email.
+			 */
+			$note = apply_filters( 'stotoswp_feedback_email_note', '', $row, $products );
+			if ( is_string( $note ) && '' !== trim( $note ) ) {
+				$body .= '<p style="font-size: 14px; color: #555;">' . esc_html( mb_substr( trim( $note ), 0, 300 ) ) . '</p>' . "\n";
+			}
+
 			$html = Stotoswp_Mail::render(
 				array(
 					'heading'  => $heading,
@@ -872,7 +884,29 @@ class Stotoswp_Feedback {
 			'excluded'      => in_array( strtolower( (string) $r['email'] ), $optout, true ),
 			'channel'       => isset( $r['channel'] ) && 'stotos' === $r['channel'] ? 'stotos' : 'wp_mail',
 			'delivery_status' => isset( $r['delivery_status'] ) ? (string) $r['delivery_status'] : '',
+			'reward'        => self::row_reward( $r ),
 		);
+	}
+
+	/**
+	 * A coupon an add-on sent for this row's review, shown in the list.
+	 *
+	 * @param array $r Stored row.
+	 * @return array{code:string}|null
+	 */
+	private static function row_reward( array $r ) {
+		if ( empty( $r['review_comment_id'] ) ) {
+			return null;
+		}
+		/**
+		 * @param array|null $reward array( 'code' => 'COUPON' ) or null.
+		 * @param array      $r      Stored row.
+		 */
+		$reward = apply_filters( 'stotoswp_feedback_row_reward', null, $r );
+		if ( ! is_array( $reward ) || empty( $reward['code'] ) || ! is_string( $reward['code'] ) ) {
+			return null;
+		}
+		return array( 'code' => mb_substr( sanitize_text_field( $reward['code'] ), 0, 60 ) );
 	}
 
 	/**

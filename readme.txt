@@ -4,7 +4,7 @@ Tags: woocommerce, customers, retention, churn, analytics
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ On your product page: the button in the email opens the product's own WooCommerc
 The plugin's own tables and settings are removed. The coupons stay in WooCommerce (they belong to your store and real orders may reference them) and expire on their own.
 
 == Changelog ==
+
+= 1.2.2 =
+* Review requests: add-ons can add a line to the email and show a coupon next to a received review in the list.
 
 = 1.2.1 =
 * Issued coupons: the list shows when each coupon was sent and when the order with it was paid. The expiry date moved under the sent date.

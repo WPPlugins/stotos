@@ -319,6 +319,8 @@ class Stotoswp_Dashboard {
 						'rrStateReviewed' => __( 'Reviewed', 'stotos' ),
 						'rrStateFailed'  => __( 'Failed', 'stotos' ),
 						'rrViewReview'   => __( 'View review', 'stotos' ),
+						/* translators: %s: coupon code */
+						'rrReward'       => __( 'Coupon sent: %s', 'stotos' ),
 						'rrEmpty'        => __( 'No review requests sent yet.', 'stotos' ),
 						'rrLoadError'    => __( 'Could not load review requests.', 'stotos' ),
 						'rrExcludeText'  => __( 'No more winback coupons or review requests until you include them again.', 'stotos' ),
